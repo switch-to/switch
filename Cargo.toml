@@ -1,0 +1,37 @@
+[package]
+name = "switch2"
+version = "0.1.0"
+edition = "2021"
+description = "Switch Claude Code between API providers; keys stay vault-encrypted"
+license = "MIT"
+repository = "https://github.com/switch-to/switch"
+homepage = "https://github.com/switch-to/switch"
+readme = "README.md"
+keywords = ["claude-code", "cli", "profiles", "api-key", "switch"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [".github/", ".claude/", "CLAUDE.md"]
+
+[[bin]]
+name = "switch"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+# preserve_order: keep key order when rewriting Claude Code's settings.json
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+# openssl-compatible AES-256-CBC + PBKDF2-HMAC-SHA256
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc", "block-padding"] }
+pbkdf2 = "0.12"
+sha2 = "0.10"
+getrandom = "0.2"
+rpassword = "7"
+which = "7"
+home = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+ctrlc = "3"
+
+[dev-dependencies]
+tempfile = "3"
